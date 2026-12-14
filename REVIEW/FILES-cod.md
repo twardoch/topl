@@ -96,7 +96,7 @@ Top-level
 - REPORT-2025-07-24.md: snapshot/report document with status notes.
 - TODO.md: high-level backlog and phases; mirrors/extends WORK.md.
 - WORK.md: in-repo work log; phase breakdown and current sprint status.
-- _github/: alternate GitHub config folder (non-standard); duplicates some .github content.
+- \_github/: alternate GitHub config folder (non-standard); duplicates some .github content.
 - docs/: additional documentation (e.g., workflow templates) for manual setup.
 - issues/: plain-text issue tracker items aggregated for planning.
 - llms.txt: condensed repository snapshot for LLM tooling (auto-generated artifact).
@@ -113,7 +113,7 @@ Top-level
 - workflows/release.yml: Release pipeline (build, publish artifacts/PyPI).
 - workflows/test-pypi.yml: Workflow to publish to Test PyPI for pre-releases.
 
-_github/ (non-standard duplicate of .github)
+\_github/ (non-standard duplicate of .github)
 
 - ISSUE_TEMPLATE/: GitHub issue templates for bug reports and feature requests.
 - PULL_REQUEST_TEMPLATE.md: PR description template.
@@ -139,7 +139,7 @@ src/
 - topl/: primary package implementing TOPL.
   - __init__.py: package metadata, public exports (functions, types, exceptions).
   - __main__.py: CLI module entrypoint using Fire.
-  - _version.py: auto-generated version by setuptools-scm; do not edit.
+  - \_version.py: auto-generated version by setuptools-scm; do not edit.
   - cli.py: CLI wiring (arg parsing, logging, file IO, error handling).
   - constants.py: regex and constants (placeholder pattern, pass limits).
   - core.py: core two-phase resolution and `TOPLConfig` wrapper.
@@ -180,4 +180,3 @@ Notes
 
 - Duplicate GitHub configs: both `.github/` and `_github/` exist. Standardize on `.github/` and migrate unique items (like `_github/workflows/docs.yml`) before removing `_github/`.
 - README code block shows a historical inline script variant with non-ASCII quotes; real implementation lives in `src/topl/`. Consider refreshing README to mirror the packaged CLI/API.
-

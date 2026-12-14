@@ -7,7 +7,7 @@ Welcome to TOPL! This chapter introduces you to the core concepts and gets you u
 TOPL (TOML extended with placeholders) is a Python package that brings dynamic capabilities to standard TOML configuration files. It allows you to:
 
 - **Reference values within the same file** using `${section.key}` syntax
-- **Inject external parameters** using `${parameter}` syntax  
+- **Inject external parameters** using `${parameter}` syntax
 - **Resolve placeholders in two phases** for maximum flexibility
 - **Maintain full TOML compatibility** while adding powerful templating
 
@@ -30,7 +30,7 @@ api_key = "${API_KEY}"
 TOPL resolves placeholders in two distinct phases:
 
 1. **Phase 1 (Internal)**: Resolves references to keys within the same TOML structure
-2. **Phase 2 (External)**: Resolves remaining placeholders using user-provided parameters
+1. **Phase 2 (External)**: Resolves remaining placeholders using user-provided parameters
 
 This approach ensures predictable resolution order and prevents conflicts between internal and external references.
 
@@ -105,14 +105,16 @@ topl app-config.toml --API_KEY "your-secret-key" --API_HOST "api.example.com"
 Let's trace what happened:
 
 ### Phase 1: Internal Resolution
+
 - `${database.host}` → `"localhost"` (from `database.host`)
-- `${database.port}` → `5432` (from `database.port`) 
+- `${database.port}` → `5432` (from `database.port`)
 - `${database.name}` → `"myapp_db"` (from `database.name`)
 - `${app.debug}` → `True` (from `app.debug`)
 
 Result: `database.url` becomes `"postgresql://localhost:5432/myapp_db"`
 
 ### Phase 2: External Resolution
+
 - `${API_KEY}` → `"your-secret-key"` (from CLI parameter)
 - `${API_HOST}` → `"api.example.com"` (from CLI parameter)
 
@@ -165,32 +167,35 @@ database_host = "${environments.${ENVIRONMENT}.db_host}"
 ## Key Benefits
 
 1. **DRY Configuration**: Define values once, reference everywhere
-2. **Environment Flexibility**: Same config file, different parameter values
-3. **Type Preservation**: TOML types (strings, numbers, booleans) are maintained
-4. **Error Detection**: Clear warnings for unresolved placeholders
-5. **Circular Reference Protection**: Automatic detection prevents infinite loops
+1. **Environment Flexibility**: Same config file, different parameter values
+1. **Type Preservation**: TOML types (strings, numbers, booleans) are maintained
+1. **Error Detection**: Clear warnings for unresolved placeholders
+1. **Circular Reference Protection**: Automatic detection prevents infinite loops
 
 ## What's Next?
 
 Now that you understand the basics:
 
 - **Ready to install?** → [Chapter 2: Installation & Setup](02-installation-setup.md)
-- **Want to explore syntax?** → [Chapter 3: Basic Usage](03-basic-usage.md)  
+- **Want to explore syntax?** → [Chapter 3: Basic Usage](03-basic-usage.md)
 - **Need real examples?** → [Chapter 7: Configuration & Examples](07-configuration-examples.md)
 
 ## Quick Reference
 
 ### Placeholder Syntax
+
 - `${section.key}` - Internal reference
 - `${parameter}` - External parameter
 - Case-sensitive, dotted notation supported
 
 ### CLI Usage
+
 ```bash
 topl <file.toml> [--param1 value1] [--param2 value2]
 ```
 
 ### Python API Preview
+
 ```python
 import tomllib
 from topl import resolve_placeholders

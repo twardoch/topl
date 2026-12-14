@@ -30,27 +30,27 @@ Resolves placeholders using provided external parameters.
 
 ### Global Options
 
-| Option | Short | Description | Default |
-|--------|-------|-------------|---------|
-| `--verbose` | `-v` | Enable verbose output | `false` |
-| `--help` | `-h` | Show help message | - |
-| `--version` | | Show version | - |
+| Option      | Short | Description           | Default |
+| ----------- | ----- | --------------------- | ------- |
+| `--verbose` | `-v`  | Enable verbose output | `false` |
+| `--help`    | `-h`  | Show help message     | -       |
+| `--version` |       | Show version          | -       |
 
 ### Output Options
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| `--format` | Output format: `json`, `yaml`, `toml` | `json` |
-| `--pretty` | Pretty-print output | `true` |
-| `--no-color` | Disable colored output | `false` |
+| Option       | Description                           | Default |
+| ------------ | ------------------------------------- | ------- |
+| `--format`   | Output format: `json`, `yaml`, `toml` | `json`  |
+| `--pretty`   | Pretty-print output                   | `true`  |
+| `--no-color` | Disable colored output                | `false` |
 
 ### Resolution Options
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| `--max-passes` | Maximum internal resolution passes | `10` |
-| `--strict` | Fail on unresolved placeholders | `false` |
-| `--warn-unresolved` | Warn about unresolved placeholders | `true` |
+| Option              | Description                        | Default |
+| ------------------- | ---------------------------------- | ------- |
+| `--max-passes`      | Maximum internal resolution passes | `10`    |
+| `--strict`          | Fail on unresolved placeholders    | `false` |
+| `--warn-unresolved` | Warn about unresolved placeholders | `true`  |
 
 ## Parameter Passing
 
@@ -218,13 +218,13 @@ topl config.toml --API_KEY "test" | jq '.database.url'
 
 ### Exit Codes
 
-| Code | Meaning | Description |
-|------|---------|-------------|
-| `0` | Success | All placeholders resolved |
-| `1` | File Error | Input file not found or invalid |
-| `2` | Resolution Error | Circular references or resolution failure |
-| `3` | Parameter Error | Invalid parameters or missing required values |
-| `4` | Format Error | Invalid output format specified |
+| Code | Meaning          | Description                                   |
+| ---- | ---------------- | --------------------------------------------- |
+| `0`  | Success          | All placeholders resolved                     |
+| `1`  | File Error       | Input file not found or invalid               |
+| `2`  | Resolution Error | Circular references or resolution failure     |
+| `3`  | Parameter Error  | Invalid parameters or missing required values |
+| `4`  | Format Error     | Invalid output format specified               |
 
 ### Error Examples
 

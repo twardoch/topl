@@ -27,20 +27,21 @@ This is a concrete, example-backed plan to improve this repository without chang
 
 Example README snippet:
 
-```md
+````md
 Quick Start
 
 ```toml
 # config.toml
 name = "world"
 greeting = "Hello {{name}}!"
-```
+````
 
 ```bash
 topl config.toml
 {"name": "world", "greeting": "Hello world!"}
 ```
-```
+
+````
 
 ## 2) Logging: optional loguru adapter
 
@@ -74,7 +75,7 @@ def maybe_enable_loguru(verbose: bool) -> None:
             _logger.log(level, record.getMessage())
     logging.root.handlers = [InterceptHandler()]
     logging.root.setLevel(logging.DEBUG if verbose else logging.INFO)
-```
+````
 
 CLI hook:
 
@@ -226,23 +227,27 @@ Example SBOM step (CI):
   run: uvx cyclonedx-bom -o sbom.json
 ```
 
----
+______________________________________________________________________
 
 ## Roadmap (phased)
 
 - Phase A (Hygiene, 1–2 hours)
+
   - Unify `.github/` and `_github/`; migrate docs workflow; remove duplicates
   - Refresh README quickstart; add badges placeholders
 
 - Phase B (Docs + CI, 2–4 hours)
+
   - Add docs deploy workflow; publish to Pages
   - Add coverage gate; pin actions; enable CodeQL
 
 - Phase C (CLI + Logging, 3–5 hours)
+
   - Implement `--dry-run` and `--validate`; exit codes
   - Add optional loguru adapter
 
 - Phase D (Perf + DX, 3–5 hours)
+
   - Add benchmarks and slow tests
   - Add Makefile/nox; pre-commit config
 
@@ -264,4 +269,3 @@ Example SBOM step (CI):
 
 - Async I/O layer and plugin architecture (mentioned in TODO.md) — keep in backlog
 - Streaming mode — requires API refactor; evaluate post-1.0 hardening
-

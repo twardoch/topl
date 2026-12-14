@@ -2,11 +2,9 @@ site_name: TOPL Documentation
 site_description: TOML extended with placeholders - comprehensive documentation
 site_author: Adam Twardoch
 site_url: https://terragonlabs.github.io/topl
-
 repo_name: terragonlabs/topl
 repo_url: https://github.com/terragonlabs/topl
 edit_uri: edit/main/src_docs/md/
-
 theme:
   name: material
   palette:
@@ -47,7 +45,6 @@ theme:
     - content.code.select
     - content.code.annotate
     - content.tabs.link
-
 plugins:
   - search
   - mkdocstrings:
@@ -67,7 +64,6 @@ plugins:
             merge_init_into_class: true
             docstring_section_style: spacy
             signature_crossrefs: true
-
 markdown_extensions:
   - admonition
   - pymdownx.details
@@ -95,34 +91,31 @@ markdown_extensions:
   - footnotes
   - toc:
       permalink: true
-
 nav:
   - Home:
-    - md/index.md
+      - md/index.md
   - Getting Started:
-    - md/01-getting-started.md
+      - md/01-getting-started.md
   - Installation & Setup:
-    - md/02-installation-setup.md
+      - md/02-installation-setup.md
   - Basic Usage:
-    - md/03-basic-usage.md
+      - md/03-basic-usage.md
   - Two-Phase Resolution:
-    - md/04-two-phase-resolution.md
+      - md/04-two-phase-resolution.md
   - CLI Reference:
-    - md/05-cli-reference.md
+      - md/05-cli-reference.md
   - API Reference:
-    - md/06-api-reference.md
+      - md/06-api-reference.md
   - Configuration & Examples:
-    - md/07-configuration-examples.md
+      - md/07-configuration-examples.md
   - Troubleshooting:
-    - md/08-troubleshooting.md
+      - md/08-troubleshooting.md
   - Development & Contributing:
-    - md/09-development-contributing.md
-
+      - md/09-development-contributing.md
 extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/terragonlabs/topl
   version:
     provider: mike
-
 copyright: Copyright &copy; 2024 Adam Twardoch, Terragon Labs

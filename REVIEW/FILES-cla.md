@@ -84,6 +84,7 @@
 ### Root Level Files
 
 **Configuration & Metadata**
+
 - `.DS_Store`: macOS system file that tracks folder view options - should be added to .gitignore
 - `.gitignore`: Specifies files and patterns for Git to ignore during version control
 - `.python-version`: Specifies Python version (3.12) for pyenv version management
@@ -92,6 +93,7 @@
 - `LICENSE`: MIT license terms for the project
 
 **Documentation & Project Management**
+
 - `README.md`: Primary project documentation with overview, installation, and usage instructions
 - `CHANGELOG.md`: Chronological record of project changes, following semantic versioning
 - `TODO.md`: Comprehensive project roadmap with 261+ items across 3 phases of development
@@ -103,6 +105,7 @@
 ### Source Code (`src/`)
 
 **Main Package (`src/topl/`)**
+
 - `__init__.py`: Public API exports, version handling, and package entry point
 - `__main__.py`: CLI entry point enabling `python -m topl` execution
 - `_version.py`: Auto-generated version information from git tags using hatch-vcs
@@ -115,14 +118,17 @@
 - `py.typed`: Marker file indicating the package supports static type checking
 
 **Unused Package (`src/repo/`)**
+
 - `__init__.py`: Empty package initializer - appears to be unused/leftover
 
 ### Tests (`tests/`)
 
 **Test Infrastructure**
+
 - `conftest.py`: Pytest configuration with shared fixtures for TOML data, circular references, and temporary files
 
 **Test Categories**
+
 - `unit/test_core.py`: Unit tests for core placeholder resolution functionality
 - `unit/test_utils.py`: Unit tests for utility functions and helpers
 - `unit/test_cli.py`: Unit tests for CLI interface and command-line interactions
@@ -131,47 +137,56 @@
 ### GitHub Integration (`.github/`)
 
 **Automation Workflows**
+
 - `workflows/ci.yml`: Comprehensive CI pipeline testing across Python 3.11-3.13 on Ubuntu/macOS/Windows
 - `workflows/release.yml`: Automated release process with PyPI publishing on git tag creation
 - `workflows/test-pypi.yml`: Test PyPI publishing workflow for release validation
 - `dependabot.yml`: Automated dependency updates for GitHub Actions and Python packages
 
 **Issue Management**
+
 - Issue templates and PR templates are duplicated between `.github/` and `_github/` directories
 
 ### Documentation (`src_docs/` and `docs/`)
 
 **Source Documentation (`src_docs/`)**
+
 - `mkdocs.yml`: MkDocs configuration for documentation site generation
 - `md/`: Comprehensive documentation covering installation, usage, API reference, and development
 
 **Deployed Documentation (`docs/`)**
+
 - `.nojekyll`: Prevents GitHub Pages from using Jekyll processing
 - `github-actions-templates.md`: GitHub Actions workflow templates and examples
 
 ### Issue Tracking (`issues/`)
 
 **Feedback Storage**
+
 - `101.txt`: Issue #101 content and tracking
 - `102.txt`: Issue #102 content and tracking (contains Sourcery AI and Qodo Merge Pro feedback)
 
 ### Review Directory (`REVIEW/`)
 
 **Analysis Files**
+
 - `filesystem_tree.txt`: Generated file listing for repository structure analysis
 - `FILES-cla.md`: This comprehensive file catalog and description document
 
 ### Redundancies and Cleanup Opportunities
 
 **Duplicate Directories**
+
 - `.github/` and `_github/` contain overlapping configurations
 - Some workflows are duplicated between these directories
 
 **Unused Components**
+
 - `src/repo/` package appears unused and could be removed
 - `.DS_Store` should be gitignored
 
 **Missing Standard Files**
+
 - `SECURITY.md`: Security policy and vulnerability reporting guidelines
 - `CONTRIBUTING.md`: Contribution guidelines and development setup
 - `.pre-commit-config.yaml`: Pre-commit hooks configuration
@@ -181,7 +196,7 @@
 The TOPL project implements a sophisticated two-phase placeholder resolution system:
 
 1. **Phase 1**: Internal placeholder resolution within TOML structure
-2. **Phase 2**: External parameter substitution from user input
-3. **Phase 3**: Warning/logging for unresolved placeholders
+1. **Phase 2**: External parameter substitution from user input
+1. **Phase 3**: Warning/logging for unresolved placeholders
 
 The codebase follows modern Python packaging standards with comprehensive testing, type annotations, and automated CI/CD workflows.

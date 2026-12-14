@@ -64,6 +64,7 @@ file = "/var/log/${app.name}-${app.environment}.log"
 ```
 
 Usage:
+
 ```bash
 # Development
 topl app-config.toml --ENVIRONMENT development --DB_NAME myapp_dev --DB_USER dev_user --DB_PASSWORD dev_pass --API_KEY dev_key
@@ -225,6 +226,7 @@ jwt_secret = "${JWT_SECRET}"
 ```
 
 Convert to Kubernetes YAML:
+
 ```bash
 topl k8s-config.toml \
   --CLUSTER_NAME my-cluster \
@@ -474,6 +476,7 @@ notification_service = "${base_urls.api}/notifications"
 ## Best Practices Summary
 
 ### 1. Hierarchical Organization
+
 ```toml
 [environments.${ENVIRONMENT}]
 # Environment-specific values
@@ -486,6 +489,7 @@ notification_service = "${base_urls.api}/notifications"
 ```
 
 ### 2. Parameter Naming Conventions
+
 ```toml
 # Good: Descriptive, consistent naming
 database_host = "${DB_HOST}"
@@ -497,6 +501,7 @@ key = "${K}"
 ```
 
 ### 3. Providing Defaults
+
 ```toml
 [defaults]
 timeout = 30  # Default value
@@ -508,6 +513,7 @@ log_level = "${LOG_LEVEL}"  # Override with external param if provided
 ```
 
 ### 4. Documentation in Configuration
+
 ```toml
 # Required external parameters:
 # - ENVIRONMENT: deployment environment (dev/staging/prod)

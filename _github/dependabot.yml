@@ -15,7 +15,6 @@ updates:
     commit-message:
       prefix: "deps"
       include: "scope"
-
   # Enable version updates for GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"

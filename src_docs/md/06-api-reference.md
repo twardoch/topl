@@ -32,6 +32,7 @@ def resolve_placeholders(data: ConfigMapping, **params: str) -> TOPLConfig:
 #### Returns
 
 Returns a `TOPLConfig` instance containing:
+
 - Resolved configuration data
 - List of unresolved placeholders
 - Metadata about the resolution process
@@ -513,6 +514,7 @@ config = get_resolved_config("v1", API_KEY=api_key, ENV=environment)
 ## Quick Reference
 
 ### Essential Imports
+
 ```python
 import tomllib
 from topl import resolve_placeholders
@@ -520,6 +522,7 @@ from topl.exceptions import CircularReferenceError
 ```
 
 ### Basic Pattern
+
 ```python
 # Load → Resolve → Use
 with open('config.toml', 'rb') as f:
@@ -530,6 +533,7 @@ value = config.section.key
 ```
 
 ### Error Handling
+
 ```python
 try:
     config = resolve_placeholders(data, **params)

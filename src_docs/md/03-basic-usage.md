@@ -207,6 +207,7 @@ log_level = "${${ENVIRONMENT}.log_level}"
 ```
 
 Usage:
+
 ```bash
 topl environments.toml --ENVIRONMENT "development"
 topl environments.toml --ENVIRONMENT "production"
@@ -409,6 +410,7 @@ Now that you understand basic usage:
 ## Quick Reference
 
 ### Syntax Summary
+
 ```toml
 # Internal reference
 value = "${section.key}"
@@ -421,11 +423,13 @@ value = "${section.key}-${PARAMETER}"
 ```
 
 ### CLI Pattern
+
 ```bash
 topl config.toml --PARAM1 value1 --PARAM2 value2
 ```
 
 ### Python API Pattern
+
 ```python
 config = resolve_placeholders(data, PARAM1="value1", PARAM2="value2")
 ```

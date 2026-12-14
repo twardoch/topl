@@ -77,6 +77,7 @@ topl test.toml --name "World"
 ```
 
 Expected output:
+
 ```python
 {'message': 'Hello World!'}
 ```
@@ -124,8 +125,8 @@ Add to your VS Code settings:
 ### PyCharm
 
 1. Install the TOML plugin
-2. Associate `.topl` files with TOML syntax highlighting
-3. Configure Python interpreter to include TOPL package
+1. Associate `.topl` files with TOML syntax highlighting
+1. Configure Python interpreter to include TOPL package
 
 ## Development Installation
 
@@ -155,12 +156,12 @@ pip install -e ".[dev,docs,test]"
 
 The development installation includes:
 
-| Category | Purpose | Key Packages |
-|----------|---------|--------------|
-| **Testing** | Unit & integration tests | pytest, pytest-cov, hypothesis |
-| **Linting** | Code quality | ruff, mypy, bandit |
-| **Documentation** | Docs generation | mkdocs, mkdocs-material |
-| **Development** | Pre-commit hooks | pre-commit |
+| Category          | Purpose                  | Key Packages                   |
+| ----------------- | ------------------------ | ------------------------------ |
+| **Testing**       | Unit & integration tests | pytest, pytest-cov, hypothesis |
+| **Linting**       | Code quality             | ruff, mypy, bandit             |
+| **Documentation** | Docs generation          | mkdocs, mkdocs-material        |
+| **Development**   | Pre-commit hooks         | pre-commit                     |
 
 ### Pre-commit Hooks
 
@@ -246,12 +247,12 @@ CMD ["topl", "config.toml"]
 
 TOPL respects these environment variables:
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `TOPL_VERBOSE` | `false` | Enable verbose logging |
-| `TOPL_CONFIG_PATH` | - | Default config file path |
-| `TOPL_MAX_PASSES` | `10` | Maximum internal resolution passes |
-| `TOPL_LOG_LEVEL` | `INFO` | Logging level |
+| Variable           | Default | Description                        |
+| ------------------ | ------- | ---------------------------------- |
+| `TOPL_VERBOSE`     | `false` | Enable verbose logging             |
+| `TOPL_CONFIG_PATH` | -       | Default config file path           |
+| `TOPL_MAX_PASSES`  | `10`    | Maximum internal resolution passes |
+| `TOPL_LOG_LEVEL`   | `INFO`  | Logging level                      |
 
 Example usage:
 
@@ -355,8 +356,8 @@ pip install "toml-topl>=1.0.0,<2.0.0"
 If you encounter issues:
 
 1. Check the [troubleshooting guide](08-troubleshooting.md)
-2. Search [existing issues](https://github.com/terragonlabs/topl/issues)
-3. Create a [new issue](https://github.com/terragonlabs/topl/issues/new) with:
+1. Search [existing issues](https://github.com/terragonlabs/topl/issues)
+1. Create a [new issue](https://github.com/terragonlabs/topl/issues/new) with:
    - Python version (`python --version`)
    - TOPL version (`topl --version`)
    - Operating system
@@ -374,6 +375,7 @@ Now that TOPL is installed:
 ## Quick Reference
 
 ### Installation Commands
+
 ```bash
 # Standard
 pip install toml-topl
@@ -387,6 +389,7 @@ topl --version
 ```
 
 ### Essential Files
+
 - `~/.config/topl/config.toml` - Global configuration
 - `pyproject.toml` - Project configuration
 - `.env` - Environment variables (if using python-dotenv)

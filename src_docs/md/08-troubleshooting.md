@@ -21,6 +21,7 @@ $ topl config.toml --API_KEY secret
 **Causes & Solutions**:
 
 #### Missing External Parameter
+
 ```bash
 # Problem: DB_NAME not provided
 topl config.toml --API_KEY secret
@@ -30,6 +31,7 @@ topl config.toml --API_KEY secret --DB_NAME myapp_db
 ```
 
 #### Typo in Parameter Name
+
 ```toml
 # config.toml
 database_name = "${DB_NANE}"  # ← Typo: NANE instead of NAME
@@ -44,6 +46,7 @@ topl config.toml --DB_NANE myapp  # Match the typo, or fix TOML
 ```
 
 #### Case Sensitivity Issues
+
 ```toml
 # config.toml
 api_key = "${api_key}"  # ← lowercase
@@ -71,6 +74,7 @@ value = "${section_a.value}"
 ```
 
 **Error**:
+
 ```
 CircularReferenceError: Reached maximum internal passes (10). 
 Circular placeholder references detected.
@@ -79,7 +83,9 @@ Circular placeholder references detected.
 **Solutions**:
 
 #### Identify the Cycle
+
 Use verbose mode to see resolution steps:
+
 ```bash
 topl config.toml --verbose
 ```
@@ -87,6 +93,7 @@ topl config.toml --verbose
 Look for repeating patterns in the debug output.
 
 #### Break the Cycle
+
 ```toml
 # Solution 1: Provide a base value
 [section_a]
@@ -98,6 +105,7 @@ suffix = "world"
 ```
 
 #### Use External Parameters
+
 ```toml
 # Solution 2: Break cycle with external parameter
 [section_a]
@@ -120,6 +128,7 @@ Exit code: 1
 **Solutions**:
 
 #### Check File Path
+
 ```bash
 # Use absolute path
 topl /full/path/to/config.toml
@@ -130,6 +139,7 @@ topl config.toml
 ```
 
 #### Fix File Permissions
+
 ```bash
 # Check permissions
 ls -la config.toml
@@ -139,6 +149,7 @@ chmod 644 config.toml
 ```
 
 #### Verify TOML Syntax
+
 ```bash
 # Use a TOML validator
 python -c "import tomllib; print('Valid TOML')" < config.toml
@@ -170,6 +181,7 @@ $ topl config.toml --PORT 8080 --DEBUG true
 **Solutions**:
 
 #### Provide Proper Types in TOML
+
 ```toml
 # Solution 1: Use default values with correct types
 [app]
@@ -182,6 +194,7 @@ actual_debug = "${DEBUG}"    # Will be string
 ```
 
 #### Handle in Application Code
+
 ```python
 # Solution 2: Convert in application
 config = resolve_placeholders(data, PORT="8080", DEBUG="true")
@@ -209,6 +222,7 @@ db_host = "${environments.${ENVIRONMENT}.database_host}"  # ← Complex nesting
 **Solutions**:
 
 #### Restructure Configuration
+
 ```toml
 # Solution 1: Flatten structure
 [environments.development]
@@ -223,6 +237,7 @@ environment = "${ENVIRONMENT}"
 ```
 
 #### Use Two-Step Resolution
+
 ```python
 # Solution 2: Handle in code
 import tomllib
@@ -249,6 +264,7 @@ topl config.toml --verbose --API_KEY test
 ```
 
 Sample verbose output:
+
 ```
 [DEBUG] Starting internal placeholder resolution
 [DEBUG] Resolved internal: ${database.host} -> localhost
@@ -322,6 +338,7 @@ print("After external resolution:", config_full.unresolved_placeholders)
 **Symptom**: TOPL takes too long to resolve large configurations
 
 **Diagnosis**:
+
 ```python
 import time
 from topl import resolve_placeholders
@@ -334,6 +351,7 @@ print(f"Resolution took {time.time() - start:.2f} seconds")
 **Solutions**:
 
 #### Reduce Complexity
+
 ```toml
 # Avoid deeply nested references
 [level1.level2.level3.level4]
@@ -346,6 +364,7 @@ reference = "${config.deep_value}"  # ← Better
 ```
 
 #### Limit Reference Chains
+
 ```toml
 # Avoid long chains
 [a]
@@ -369,6 +388,7 @@ derived2 = "${config.base}"  # ← Direct references
 **Symptom**: High memory consumption with large configs
 
 **Diagnosis**:
+
 ```python
 import tracemalloc
 from topl import resolve_placeholders
@@ -382,6 +402,7 @@ print(f"Memory: {current / 1024 / 1024:.1f}MB (peak: {peak / 1024 / 1024:.1f}MB)
 **Solutions**:
 
 #### Process in Chunks
+
 ```python
 # For very large configurations, process sections separately
 sections = ['database', 'api', 'cache']
@@ -393,6 +414,7 @@ for section in sections:
 ```
 
 #### Clear Unused Data
+
 ```python
 # Clear references to original data
 config = resolve_placeholders(data, **params)
@@ -403,43 +425,51 @@ del data  # Free original data
 
 ### Exit Codes
 
-| Code | Error Type | Description | Solution |
-|------|------------|-------------|----------|
-| 0 | Success | All placeholders resolved | - |
-| 1 | File Error | File not found/invalid | Check file path and permissions |
-| 2 | Resolution Error | Circular references/resolution failure | Fix circular references |
-| 3 | Parameter Error | Invalid parameters | Check parameter names and values |
+| Code | Error Type       | Description                            | Solution                         |
+| ---- | ---------------- | -------------------------------------- | -------------------------------- |
+| 0    | Success          | All placeholders resolved              | -                                |
+| 1    | File Error       | File not found/invalid                 | Check file path and permissions  |
+| 2    | Resolution Error | Circular references/resolution failure | Fix circular references          |
+| 3    | Parameter Error  | Invalid parameters                     | Check parameter names and values |
 
 ### Common Error Messages
 
 #### "TOML file not found"
+
 ```
 Error: TOML file config.toml not found
 ```
+
 - Check file path spelling
 - Verify file exists: `ls -la config.toml`
 - Use absolute path if needed
 
 #### "Invalid TOML"
+
 ```
 Error: Invalid TOML in config.toml: Expected '=' after key name
 ```
+
 - Validate TOML syntax
 - Check for missing quotes, brackets, or commas
 - Use online TOML validator
 
 #### "Circular placeholder references detected"
+
 ```
 Error: Reached maximum internal passes (10). Circular placeholder references detected.
 ```
+
 - Identify circular dependencies
 - Use `--verbose` to trace resolution steps
 - Break cycles with external parameters or base values
 
 #### "Could not resolve placeholder(s)"
+
 ```
 Warning: Could not resolve 2 placeholder(s): ${API_KEY}, ${DB_HOST}
 ```
+
 - Provide missing external parameters
 - Check parameter name spelling and case
 - Verify parameter is actually needed
@@ -447,11 +477,13 @@ Warning: Could not resolve 2 placeholder(s): ${API_KEY}, ${DB_HOST}
 ## Getting Help
 
 ### 1. Check Documentation
+
 - Read relevant chapters for your use case
 - Review examples in [Chapter 7](07-configuration-examples.md)
 - Check [API Reference](06-api-reference.md) for Python usage
 
 ### 2. Search Issues
+
 Visit [GitHub Issues](https://github.com/terragonlabs/topl/issues) and search for similar problems.
 
 ### 3. Create Minimal Example
@@ -472,6 +504,7 @@ topl minimal-repro.toml --PARAM test
 ### 4. Report Bugs
 
 Include in your bug report:
+
 - TOPL version: `topl --version`
 - Python version: `python --version`
 - Operating system

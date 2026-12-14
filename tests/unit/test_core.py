@@ -85,9 +85,7 @@ class TestResolvePlaceholders:
         data = {
             "base": "value",
             "items": ["{{base}}-1", "{{base}}-2", "literal"],
-            "nested": {
-                "list": ["{{base}}-nested", "{{external}}"]
-            }
+            "nested": {"list": ["{{base}}-nested", "{{external}}"]},
         }
         config = resolve_placeholders(data, external="resolved")
 
@@ -111,7 +109,7 @@ class TestResolvePlaceholders:
         original_data = {
             "base": "value",
             "derived": "{{base}}-suffix",
-            "nested": {"key": "{{base}}"}
+            "nested": {"key": "{{base}}"},
         }
         # Create a copy to compare against
         data_copy = original_data.copy()

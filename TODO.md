@@ -1,7 +1,9 @@
 # TODO: TOPL Package Development Specification
 
 ## Project Overview
+
 Build a complete, production-ready Python package for TOML Extended with Placeholders (topl) that provides:
+
 - Two-phase placeholder resolution (internal → external)
 - CLI interface via Fire
 - Programmatic API
@@ -17,6 +19,7 @@ All Phase 1 tasks have been completed. See WORK.md for details.
 ## Phase 2: Quality & Documentation Enhancement
 
 ### Code Quality Improvements (from issues/102.txt feedback) - ✅ COMPLETED
+
 - [x] Fix CLI file loading to use tomllib.load() for better memory efficiency
 - [x] Update iter_box_strings to handle lists and sequence types for placeholder resolution
 - [x] Add test for multiple unresolved placeholders in a single value
@@ -26,6 +29,7 @@ All Phase 1 tasks have been completed. See WORK.md for details.
 - [x] Optimize unresolved placeholder collection using list extend pattern
 
 ### Performance & Monitoring
+
 - [ ] Add performance benchmarks
 - [ ] Memory usage profiling
 - [ ] Large file handling tests
@@ -33,6 +37,7 @@ All Phase 1 tasks have been completed. See WORK.md for details.
 - [ ] Performance regression testing against original script
 
 ### Error Handling & Logging
+
 - [ ] Implement structured logging with loguru
 - [ ] Add comprehensive error recovery
 - [ ] Create detailed error messages with suggestions
@@ -42,6 +47,7 @@ All Phase 1 tasks have been completed. See WORK.md for details.
 ### Advanced Features
 
 #### API Enhancements
+
 - [ ] Add async support for file I/O operations
 - [ ] Implement plugin system for custom placeholder resolvers
 - [ ] Add configuration validation with pydantic
@@ -49,6 +55,7 @@ All Phase 1 tasks have been completed. See WORK.md for details.
 - [ ] Add streaming mode for large files
 
 #### CLI Enhancements
+
 - [ ] Add shell completion support
 - [ ] Implement configuration file support (topl.config)
 - [ ] Add batch processing capabilities
@@ -59,6 +66,7 @@ All Phase 1 tasks have been completed. See WORK.md for details.
 ### Testing Infrastructure
 
 #### Additional Test Coverage
+
 - [ ] Add property-based testing with hypothesis
 - [ ] Create performance benchmarks
 - [ ] Add mutation testing with mutmut
@@ -70,6 +78,7 @@ All Phase 1 tasks have been completed. See WORK.md for details.
 ### Documentation
 
 #### User Documentation
+
 - [ ] Create comprehensive docs/ directory structure
 - [ ] Write user guide with advanced examples
 - [ ] Create API reference documentation
@@ -78,6 +87,7 @@ All Phase 1 tasks have been completed. See WORK.md for details.
 - [ ] Add performance tuning guide
 
 #### Developer Documentation
+
 - [ ] Add architecture decision records (ADRs)
 - [ ] Create plugin development guide
 - [ ] Add contribution guidelines with code style guide
@@ -86,6 +96,7 @@ All Phase 1 tasks have been completed. See WORK.md for details.
 ### Build & Release Infrastructure
 
 #### GitHub Actions - ✅ COMPLETED
+
 - [x] Create .github/workflows/ci.yml for continuous integration
 - [x] Create .github/workflows/release.yml for automated releases
 - [x] Create .github/workflows/test-pypi.yml for pre-release testing
@@ -94,6 +105,7 @@ All Phase 1 tasks have been completed. See WORK.md for details.
 - [ ] Add security scanning workflow with CodeQL
 
 #### Release Management
+
 - [ ] Configure automatic changelog generation from commits
 - [ ] Set up version validation in pre-commit hooks
 - [ ] Create release checklist and automation
@@ -102,6 +114,7 @@ All Phase 1 tasks have been completed. See WORK.md for details.
 ### Security & Compliance
 
 #### Security Measures
+
 - [ ] Input validation and sanitization
 - [ ] Path traversal protection
 - [ ] Resource usage limits (max file size, recursion depth)
@@ -109,6 +122,7 @@ All Phase 1 tasks have been completed. See WORK.md for details.
 - [ ] Add SBOM (Software Bill of Materials) generation
 
 #### Compliance
+
 - [ ] Create SECURITY.md with vulnerability reporting process
 - [ ] Add comprehensive LICENSE headers
 - [ ] Create data privacy documentation
@@ -117,18 +131,21 @@ All Phase 1 tasks have been completed. See WORK.md for details.
 ## Phase 3: Release Preparation
 
 ### Integration Testing
+
 - [ ] End-to-end workflow testing across platforms
 - [ ] Cross-platform compatibility verification
 - [ ] Integration with popular TOML tools
 - [ ] Docker container packaging
 
 ### Documentation Polish
+
 - [ ] Professional README with badges and examples
 - [ ] Complete API documentation with mkdocs
 - [ ] Video tutorials and demos
 - [ ] Migration guide from v1.x
 
 ### Release Tasks
+
 - [ ] Final code review and refactoring
 - [ ] Performance optimization pass
 - [ ] Security audit completion
@@ -137,6 +154,7 @@ All Phase 1 tasks have been completed. See WORK.md for details.
 - [ ] Submit to Python package indexes
 
 ## Success Criteria & Acceptance Tests
+
 - [ ] **Functionality**: All original features plus enhancements working
 - [ ] **Quality**: 98%+ test coverage with mutation testing
 - [ ] **Performance**: ≤5% overhead vs original implementation

@@ -106,6 +106,7 @@ def resolve_placeholders(data: ConfigMapping, **params: str) -> TOPLConfig:
     """
     # Create Box with safe attribute access and deep copy to prevent mutations
     import copy
+
     cfg = Box(copy.deepcopy(data), default_box=True, default_box_attr=None)
 
     # Phase 1: Internal substitutions (multiple passes)
@@ -146,8 +147,7 @@ def resolve_placeholders(data: ConfigMapping, **params: str) -> TOPLConfig:
     unresolved_placeholders: list[str] = []
     for key, parent in iter_box_strings(cfg):
         unresolved_placeholders.extend(
-            match.group(0)
-            for match in PLACEHOLDER_PATTERN.finditer(parent[key])
+            match.group(0) for match in PLACEHOLDER_PATTERN.finditer(parent[key])
         )
 
     if unresolved_placeholders:

@@ -7,7 +7,7 @@ The heart of TOPL is its two-phase resolution system, which provides predictable
 TOPL resolves placeholders in two distinct phases:
 
 1. **Phase 1 (Internal)**: Resolves `${section.key}` references within the same TOML structure
-2. **Phase 2 (External)**: Resolves `${parameter}` placeholders using user-provided parameters
+1. **Phase 2 (External)**: Resolves `${parameter}` placeholders using user-provided parameters
 
 This separation ensures predictable resolution order and prevents conflicts between internal structure and external parameters.
 
@@ -33,9 +33,9 @@ database_name = "${database.name}"
 ### Resolution Process
 
 1. **Scan**: Find all `${...}` placeholders in string values
-2. **Match**: Check if placeholder path exists in the TOML structure
-3. **Replace**: Substitute with the referenced value
-4. **Repeat**: Continue until no more changes occur (up to 10 iterations)
+1. **Match**: Check if placeholder path exists in the TOML structure
+1. **Replace**: Substitute with the referenced value
+1. **Repeat**: Continue until no more changes occur (up to 10 iterations)
 
 ```python
 # After Phase 1
@@ -113,9 +113,9 @@ url = "postgresql://${database.host}:5432/myapp"  # ← Partially resolved
 ### Resolution Process
 
 1. **Scan**: Find remaining `${...}` placeholders
-2. **Match**: Look up parameter in external parameters
-3. **Replace**: Substitute with parameter value
-4. **Leave**: Unmatched placeholders remain unchanged
+1. **Match**: Look up parameter in external parameters
+1. **Replace**: Substitute with parameter value
+1. **Leave**: Unmatched placeholders remain unchanged
 
 ```python
 # Provide external parameters
@@ -152,7 +152,7 @@ port = 8080
 server_url = "http://${server.host}:${server.port}"
 ```
 
-**Phase 1**: `server_url` becomes `"http://localhost:8080"`  
+**Phase 1**: `server_url` becomes `"http://localhost:8080"`\
 **Phase 2**: No external placeholders, no changes
 
 ### Example 2: Mixed Resolution
@@ -168,11 +168,13 @@ image = "${app.name}:${app.version}"  # Internal
 tag = "${deployment.image}-${BUILD_ID}"  # Mixed
 ```
 
-**Phase 1**: 
+**Phase 1**:
+
 - `image` becomes `"myapp:1.0.0"`
 - `tag` becomes `"myapp:1.0.0-${BUILD_ID}"`
 
 **Phase 2** (with `ENVIRONMENT="prod"`, `BUILD_ID="123"`):
+
 - `environment` becomes `"prod"`
 - `tag` becomes `"myapp:1.0.0-123"`
 
@@ -196,6 +198,7 @@ database_host = "${environments.${ENVIRONMENT}.db_host}"
 **Phase 1**: No internal resolution possible (references external `${ENVIRONMENT}`)
 
 **Phase 2** (with `ENVIRONMENT="prod"`):
+
 - `current_env` becomes `"prod"`
 - Now `${environments.prod.debug}` can be resolved to `false`
 - `debug_mode` becomes `false`
@@ -241,9 +244,9 @@ auth_endpoint = "${services.users.endpoint}/auth"
 ### Priority Rules
 
 1. **Internal references** are always resolved first
-2. **External parameters** only apply to unresolved placeholders
-3. **Most specific paths** take precedence
-4. **Case-sensitive** matching
+1. **External parameters** only apply to unresolved placeholders
+1. **Most specific paths** take precedence
+1. **Case-sensitive** matching
 
 ### Resolution Flow
 
@@ -369,10 +372,12 @@ Now that you understand the resolution system:
 ## Quick Reference
 
 ### Resolution Phases
+
 1. **Internal** → `${section.key}` (within file)
-2. **External** → `${PARAMETER}` (from user)
+1. **External** → `${PARAMETER}` (from user)
 
 ### Key Properties
+
 - **Deterministic**: Same input always produces same output
 - **Safe**: Circular references are detected and prevented
 - **Preserving**: Original data types are maintained

@@ -142,10 +142,10 @@ jobs:
 ## Setup Instructions
 
 1. Create the `.github/workflows/` directory in your repository
-2. Copy the above templates into the respective files
-3. Commit and push the workflow files
-4. Configure any required secrets (for PyPI publishing, etc.)
-5. Set up branch protection rules as needed
+1. Copy the above templates into the respective files
+1. Commit and push the workflow files
+1. Configure any required secrets (for PyPI publishing, etc.)
+1. Set up branch protection rules as needed
 
 ## Additional Recommendations
 

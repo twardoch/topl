@@ -92,16 +92,19 @@ topl/
 ### Key Components
 
 #### Core Module (`src/topl/core.py`)
+
 - `resolve_placeholders()` - Main resolution function
 - `TOPLConfig` - Wrapper class for resolved configuration
 - Two-phase resolution logic
 
-#### CLI Module (`src/topl/cli.py`)  
+#### CLI Module (`src/topl/cli.py`)
+
 - `main_cli()` - CLI entry point
 - `load_toml_file()` - File loading with error handling
 - Rich console output formatting
 
 #### Utils Module (`src/topl/utils.py`)
+
 - `get_by_path()` - Dotted path value retrieval
 - `resolve_internal_once()` - Single internal resolution pass
 - `resolve_external()` - External parameter resolution
@@ -159,6 +162,7 @@ uv run pytest -v
 #### Writing Tests
 
 ##### Unit Tests
+
 ```python
 # tests/unit/test_new_feature.py
 import pytest
@@ -182,6 +186,7 @@ def test_new_feature_error_case():
 ```
 
 ##### Integration Tests
+
 ```python
 # tests/integration/test_end_to_end_new_feature.py
 import tempfile
@@ -256,7 +261,7 @@ python -c "from topl import __version__; print(__version__)"
 Before contributing:
 
 1. **Search existing issues** on [GitHub](https://github.com/terragonlabs/topl/issues)
-2. **Create detailed issue** with:
+1. **Create detailed issue** with:
    - Clear description
    - Steps to reproduce (for bugs)
    - Expected vs actual behavior
@@ -268,19 +273,19 @@ Before contributing:
 #### Before Starting
 
 1. **Fork the repository** on GitHub
-2. **Create feature branch** from `main`:
+1. **Create feature branch** from `main`:
    ```bash
    git checkout -b feature/new-functionality
    ```
-3. **Discuss major changes** in an issue first
+1. **Discuss major changes** in an issue first
 
 #### Development Process
 
 1. **Write tests first** (TDD approach preferred)
-2. **Implement feature** with proper error handling
-3. **Add documentation** including examples
-4. **Update CHANGELOG.md** with your changes
-5. **Ensure all checks pass**:
+1. **Implement feature** with proper error handling
+1. **Add documentation** including examples
+1. **Update CHANGELOG.md** with your changes
+1. **Ensure all checks pass**:
    ```bash
    uv run pytest
    uv run mypy src tests
@@ -293,7 +298,7 @@ Before contributing:
    ```bash
    git push origin feature/new-functionality
    ```
-2. **Create Pull Request** with:
+1. **Create Pull Request** with:
    - Clear title and description
    - Link to related issues
    - Screenshots/examples if applicable
@@ -472,9 +477,9 @@ class PlaceholderPlugin(ABC):
 ### 1. Preparing Release
 
 1. **Update CHANGELOG.md** with new features and fixes
-2. **Ensure all tests pass** on all supported Python versions
-3. **Update documentation** if needed
-4. **Review security** with `bandit`
+1. **Ensure all tests pass** on all supported Python versions
+1. **Update documentation** if needed
+1. **Review security** with `bandit`
 
 ### 2. Creating Release
 
@@ -493,16 +498,16 @@ git push origin v1.2.3
 ### 3. Post-Release
 
 1. **Verify PyPI upload** - check package is available
-2. **Test installation** from PyPI
-3. **Update documentation** website
-4. **Announce release** in relevant channels
+1. **Test installation** from PyPI
+1. **Update documentation** website
+1. **Announce release** in relevant channels
 
 ## Getting Help
 
 ### Development Questions
 
 - **GitHub Discussions** - For general development questions
-- **GitHub Issues** - For bugs and specific problems  
+- **GitHub Issues** - For bugs and specific problems
 - **Discord/Slack** - Real-time development chat (if available)
 
 ### Useful Resources
@@ -526,7 +531,7 @@ Contributors are recognized in:
 Your contributions make TOPL better for everyone. Whether you're:
 
 - Reporting bugs
-- Suggesting features  
+- Suggesting features
 - Writing code
 - Improving documentation
 - Helping other users
@@ -536,6 +541,7 @@ Every contribution is valuable and appreciated! 🙏
 ## Quick Reference
 
 ### Development Commands
+
 ```bash
 # Setup
 uv sync --all-extras
@@ -551,6 +557,7 @@ cd src_docs && mkdocs serve
 ```
 
 ### PR Checklist
+
 - [ ] Tests added/updated
 - [ ] Documentation updated
 - [ ] CHANGELOG.md updated

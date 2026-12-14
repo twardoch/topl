@@ -125,6 +125,7 @@ def iter_box_strings(box: Box) -> Generator[tuple[str | int, Any], None, None]:
         >>> list(iter_box_strings(data))
         [('a', Box(...)), ('c', Box(...)), (0, [...]), (1, [...])]
     """
+
     def _iter_container(container: Any) -> Generator[tuple[str | int, Any], None, None]:
         if isinstance(container, Mapping):
             for key, val in container.items():

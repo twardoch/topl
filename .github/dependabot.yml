@@ -10,7 +10,6 @@ updates:
     labels:
       - "dependencies"
       - "github-actions"
-
   # Enable version updates for Python dependencies
   - package-ecosystem: "pip"
     directory: "/"

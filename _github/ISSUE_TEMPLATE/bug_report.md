@@ -11,9 +11,10 @@ A clear and concise description of what the bug is.
 
 **To Reproduce**
 Steps to reproduce the behavior:
+
 1. Create config file with content: '...'
-2. Run command: `topl config.toml --param value`
-3. See error
+1. Run command: `topl config.toml --param value`
+1. See error
 
 **Expected behavior**
 A clear and concise description of what you expected to happen.
@@ -35,6 +36,7 @@ topl config.toml --PARAM test
 ```
 
 **Environment (please complete the following information):**
+
 - OS: [e.g. Ubuntu 22.04, Windows 11, macOS 13]
 - Python version: [e.g. 3.11.5]
 - TOPL version: [e.g. 1.2.3]

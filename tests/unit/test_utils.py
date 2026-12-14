@@ -154,8 +154,8 @@ class TestIterBoxStrings:
                 "items": ["string1", "string2", 123],
                 "nested": {
                     "list": ["nested1", {"inner": "nested2"}],
-                    "tuple_data": ("tuple1", "tuple2")
-                }
+                    "tuple_data": ("tuple1", "tuple2"),
+                },
             }
         )
         results = list(iter_box_strings(data))
